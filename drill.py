@@ -29,9 +29,32 @@ def preprocess_text(text, stop_words):
         List of cleaned, lowercase token strings with punctuation
         and stop words removed.
     """
-    # TODO: Call nlp(text), iterate tokens, skip token.is_punct and
-    #       token.is_space, lowercase token.text, drop stop words
-    pass
+    # Process the raw text using the module-level spaCy pipeline
+    doc = nlp(text)
+
+    cleaned_tokens = []
+
+    # Go through each token produced by spaCy
+    for token in doc:
+        # Skip punctuation tokens like ".", ",", "!"
+        if token.is_punct:
+            continue
+
+        # Skip whitespace tokens
+        if token.is_space:
+            continue
+
+        # Convert token text to lowercase
+        token_text = token.text.lower()
+
+        # Skip the token if it exists in the provided stop words set
+        if token_text in stop_words:
+            continue
+
+        # Keep the cleaned token
+        cleaned_tokens.append(token_text)
+
+    return cleaned_tokens
 
 
 def extract_linguistic_annotations(text):
@@ -44,8 +67,17 @@ def extract_linguistic_annotations(text):
         List of (token_text, pos_tag, dep_label) tuples — one per
         token. Use spaCy's .text, .pos_, and .dep_ attributes.
     """
-    # TODO: Process text with spaCy and build annotation tuples
-    pass
+    # Process the text using the module-level spaCy pipeline
+    doc = nlp(text)
+
+    annotations = []
+
+    # Build one tuple for each token:
+    # token text, part-of-speech tag, dependency label
+    for token in doc:
+        annotations.append((token.text, token.pos_, token.dep_))
+
+    return annotations
 
 
 def extract_entities(text):
@@ -59,8 +91,16 @@ def extract_entities(text):
         appearance order. Use doc.ents and each entity's .text
         and .label_ attributes.
     """
-    # TODO: Process text with spaCy and extract entity tuples
-    pass
+    # Process the text using the module-level spaCy pipeline
+    doc = nlp(text)
+
+    entities = []
+
+    # Extract entities in the same order they appear in the text
+    for entity in doc.ents:
+        entities.append((entity.text, entity.label_))
+
+    return entities
 
 
 if __name__ == "__main__":
